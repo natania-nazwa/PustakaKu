@@ -36,7 +36,7 @@
                         </a>
                         <!-- Active pindah ke Data Buku -->
                         <a href="/data_buku" class="nav-link text-dark rounded-3 py-3 border-0 text-start">
-                            <i class="fa-solid fa-book me-3"style="color: #6f42c1;"></i> Data Buku
+                            <i class="fa-solid fa-book me-3" style="color: #6f42c1;"></i> Data Buku
                         </a>
                     </div>
                 </div>
@@ -229,19 +229,34 @@
                         </div>
 
                         <!-- Pagination -->
+                        <!-- Pagination -->
                         <div class="card-footer bg-white border-top p-3 d-flex flex-column flex-sm-row justify-content-between align-items-center gap-3">
-                            <p class="mb-0 text-muted small">Menampilkan 1 hingga 4 dari 128 riwayat</p>
+                            <p class="mb-0 text-muted small">
+                                Menampilkan {{ $aktivitas->firstItem() ?? 0 }} hingga {{ $aktivitas->lastItem() ?? 0 }}
+                                dari {{ $aktivitas->total() }} riwayat
+                            </p>
                             <nav aria-label="Page navigation">
                                 <ul class="pagination pagination-sm mb-0">
-                                    <li class="page-item disabled">
-                                        <a class="page-link shadow-none" href="#" tabindex="-1" aria-disabled="true">Sebelumnnya</a>
+                                    {{-- Tombol Sebelumnya --}}
+                                    <li class="page-item {{ $aktivitas->onFirstPage() ? 'disabled' : '' }}">
+                                        <a class="page-link shadow-none" href="{{ $aktivitas->previousPageUrl() ?? '#' }}">Sebelumnya</a>
                                     </li>
-                                    <li class="page-item active"><a class="page-link shadow-none" href="#" style="background-color: #6f42c1; border-color: #6f42c1;">1</a></li>
-                                    <li class="page-item"><a class="page-link text-dark shadow-none" href="#">2</a></li>
-                                    <li class="page-item"><a class="page-link text-dark shadow-none" href="#">3</a></li>
-                                    <li class="page-item">
-                                        <a class="page-link text-dark shadow-none" href="#">Selanjutnya</a>
-                                    </li>
+
+                                    {{-- Nomor Halaman --}}
+                                    @for ($i = 1; $i <= $aktivitas->lastPage(); $i++)
+                                        <li class="page-item {{ $aktivitas->currentPage() == $i ? 'active' : '' }}">
+                                            <a class="page-link shadow-none {{ $aktivitas->currentPage() == $i ? '' : 'text-dark' }}"
+                                                href="{{ $aktivitas->url($i) }}"
+                                                style="{{ $aktivitas->currentPage() == $i ? 'background-color: #6f42c1; border-color: #6f42c1;' : '' }}">
+                                                {{ $i }}
+                                            </a>
+                                        </li>
+                                        @endfor
+
+                                        {{-- Tombol Selanjutnya --}}
+                                        <li class="page-item {{ !$aktivitas->hasMorePages() ? 'disabled' : '' }}">
+                                            <a class="page-link text-dark shadow-none" href="{{ $aktivitas->nextPageUrl() ?? '#' }}">Selanjutnya</a>
+                                        </li>
                                 </ul>
                             </nav>
                         </div>

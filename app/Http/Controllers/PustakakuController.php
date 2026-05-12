@@ -79,8 +79,8 @@ class PustakakuController extends Controller
             $query->whereDate('created_at', $request->tanggal);
         }
 
-        $aktivitas = $query->get();
-
+        $aktivitas = $query->latest()->paginate(10)->withQueryString();
+        
         return view('aktivitas', compact('aktivitas'));
     }
 
