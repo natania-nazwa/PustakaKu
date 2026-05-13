@@ -112,6 +112,8 @@ class PustakakuController extends Controller
     /**
      * Show the form for creating a new resource.
      */
+
+    //Menampilkan form untuk menambahkan buku baru
     public function create()
     {
         //
@@ -121,6 +123,8 @@ class PustakakuController extends Controller
     /**
      * Store a newly created resource in storage.
      */
+
+    //Menyimpan data buku baru ke dalam databse
     public function store(Request $request)
     {
         //
@@ -146,9 +150,10 @@ class PustakakuController extends Controller
     /**
      * Display the specified resource.
      */
+
+    //Menampilkan detail buku berdasarkan ID melalui resource route.
     public function show(string $id)
     {
-        //
         $buku = DB::table('tb_buku')->where('id', $id)->first();
 
         // tampilkan ke form edit
@@ -158,6 +163,8 @@ class PustakakuController extends Controller
     /**
      * Show the form for editing the specified resource.
      */
+
+    //Menampilkan form untuk mengubah data buku berdasarkan ID.
     public function edit(string $id)
     {
         // ambil data berdasarkan id
@@ -170,10 +177,10 @@ class PustakakuController extends Controller
     /**
      * Update the specified resource in storage.
      */
+
     public function update(Request $request, string $id)
     {
-        //
-        // update data
+        // Memperbarui data buku
         DB::table('tb_buku') // nama table
             ->where('id', $id) // kolom database
             ->update([
@@ -199,9 +206,10 @@ class PustakakuController extends Controller
     /**
      * Remove the specified resource from storage.
      */
+    
+    //Menghapus data buku dari database berdasarkan ID.
     public function destroy(string $id)
     {
-        //
         $buku = DB::table('tb_buku')->where('id', $id)->first();
 
         DB::table('tb_buku')->where('id', $id)->delete();
