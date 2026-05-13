@@ -213,8 +213,7 @@
                                         <tr>
                                             <td class="px-4 py-3 border-light">
                                                 <p class="mb-0 fw-medium text-dark" style="font-size: 0.9rem;">
-                                                    {{ \Carbon\Carbon::parse($item->created_at)->isToday() ? 'Hari ini' : (\Carbon\Carbon::parse($item->created_at)->isYesterday() ? 'Kemarin' : '') }},
-                                                    {{ \Carbon\Carbon::parse($item->created_at)->format('H:i') }}
+                                                    {{ \Carbon\Carbon::parse($item->created_at)->isToday() ? 'Hari ini, ' : (\Carbon\Carbon::parse($item->created_at)->isYesterday() ? 'Kemarin, ' : '') }}{{ \Carbon\Carbon::parse($item->created_at)->format('H:i') }}
                                                 </p>
                                                 <span class="text-muted small">
                                                     {{ \Carbon\Carbon::parse($item->created_at)->translatedFormat('d M Y') }}
