@@ -76,8 +76,7 @@
                 </div>
                 <div class="offcanvas-body p-3">
                     <div class="nav nav-pills flex-column gap-2">
-                        <a href="{{ Route::has('beranda') ? route('beranda') : '/beranda' }}"
-                            class="nav-link active rounded-3 py-3 border-0 text-start shadow-sm text-white"
+                        <a href="/beranda" class="nav-link active rounded-3 py-3 border-0 text-start shadow-sm text-white"
                             style="background-color: #6f42c1;">
                             <i class="fa-solid fa-house me-3"></i> Beranda
                         </a>

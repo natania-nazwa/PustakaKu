@@ -86,7 +86,7 @@
                 </div>
                 <div class="offcanvas-body p-3">
                     <div class="nav nav-pills flex-column gap-2">
-                        <a href="{{ Route::has('beranda') ? route('beranda') : '/beranda' }}"
+                        <a href="/beranda"
                             class="nav-link active rounded-3 py-3 border-0 text-start shadow-sm text-white"
                             style="background-color: #6f42c1;">
                             <i class="fa-solid fa-house me-3"></i> Beranda
@@ -270,7 +270,8 @@
                     </div>
                     <h5 class="fw-bold text-dark" id="logoutModalLabel">Konfirmasi Keluar</h5>
                     <p class="text-muted small">Apakah Anda yakin ingin mengakhiri sesi ini dan keluar dari aplikasi
-                        <strong>PustakaKu</strong>?</p>
+                        <strong>PustakaKu</strong>?
+                    </p>
 
                     <div class="d-flex gap-2 mt-4 justify-content-center">
                         <button type="button" class="btn btn-light border fw-semibold px-4 rounded-3 text-secondary"
