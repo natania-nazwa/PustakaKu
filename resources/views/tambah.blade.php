@@ -248,8 +248,6 @@
 
                                         <!--Tombol Reset dan Simpan -->
                                         <div class="col-12 mt-4 border-top pt-3 text-end">
-                                            <button type="reset"
-                                                class="btn btn-link text-decoration-none text-muted fw-bold me-3 small">Reset</button>
                                             <button type="submit"
                                                 class="btn btn-primary px-4 py-2 rounded-3 border-0 shadow-sm fw-bold small"
                                                 style="background-color: #6f42c1;">
