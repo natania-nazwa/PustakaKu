@@ -10,6 +10,8 @@ class PustakakuController extends Controller
     /**
      * Display a listing of the resource.
      */
+
+    //Menampilkan halaman beranda beserta statistik ringkasan perpustakaan.
     public function index()
     {
         $buku = DB::table('tb_buku')->get();
@@ -42,6 +44,7 @@ class PustakakuController extends Controller
         ));
     }
 
+    // Menampilkan daftar buku dengan opsional filter berdasarkan kategori.
     public function databuku(Request $request)
     {
         $kategoriDipilih = $request->kategori;
@@ -59,12 +62,14 @@ class PustakakuController extends Controller
         return view('data_buku', compact('buku', 'kategori', 'kategoriDipilih'));
     }
 
+    //Menampilkan detail lengkap satu buku berdasarkan ID.
     public function detailbuku($id)
     {
         $buku = DB::table('tb_buku')->where('id', $id)->first();
         return view('detail_buku', compact('buku'));
     }
 
+    //Menampilkan riwayat aktivitas dengan pencarian, filter jenis, dan filter tanggal.
     public function aktivitasbuku(Request $request)
     {
         $query = DB::table('tb_aktivitas')->orderBy('created_at', 'desc');
@@ -84,6 +89,7 @@ class PustakakuController extends Controller
         return view('aktivitas', compact('aktivitas'));
     }
 
+    //Menampilkan halaman cetak laporan buku berdasarkan filter waktu (minggu ini, bulan ini, tahun ini)
     public function cetaklaporan(Request $request)
     {
         $query = DB::table('tb_buku');
